@@ -35,12 +35,12 @@ Syncore is a secure, offline-first password vault with QR-based two-factor authe
 ### Desktop
 | Splash | QR Screen | Vault |
 |:---:|:---:|:---:|
-| ![Splash](assets/screenshots/desktop_splash.jpeg) | ![QR](assets/screenshots/desktop_qr.jpeg) | ![Vault](assets/screenshots/desktop_vault.jpeg) |
+| ![Splash](Syncore/assets/screenshots/desktop_splash.jpeg) | ![QR](Syncore/assets/screenshots/desktop_qr.jpeg) | ![Vault](Syncore/assets/screenshots/desktop_vault.jpeg) |
 
 ### Mobile
 | QR Screen | Vault |
 |:---:|:---:|
-| ![Mobile QR](assets/screenshots/mobile_qr.jpeg) | ![Mobile Vault](assets/screenshots/mobile_vault.jpeg) |
+| ![Mobile QR](Syncore/assets/screenshots/mobile_qr.jpeg) | ![Mobile Vault](Syncore/assets/screenshots/mobile_vault.jpeg) |
 
 ---
 
@@ -231,12 +231,12 @@ Syncore, QR tabanlı iki faktörlü kimlik doğrulama sistemine sahip, güvenli 
 ### Masaüstü
 | Açılış Ekranı | QR Ekranı | Kasa |
 |:---:|:---:|:---:|
-| ![Splash](assets/screenshots/desktop_splash.jpeg) | ![QR](assets/screenshots/desktop_qr.jpeg) | ![Vault](assets/screenshots/desktop_vault.jpeg) |
+| ![Splash](Syncore/assets/screenshots/desktop_splash.jpeg) | ![QR](Syncore/assets/screenshots/desktop_qr.jpeg) | ![Vault](Syncore/assets/screenshots/desktop_vault.jpeg) |
 
 ### Mobil
 | QR Ekranı | Kasa |
 |:---:|:---:|
-| ![Mobile QR](assets/screenshots/mobile_qr.jpeg) | ![Mobile Vault](assets/screenshots/mobile_vault.jpeg) |
+| ![Mobile QR](Syncore/assets/screenshots/mobile_qr.jpeg) | ![Mobile Vault](Syncore/assets/screenshots/mobile_vault.jpeg) |
 
 ---
 
