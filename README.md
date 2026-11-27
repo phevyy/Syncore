@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/banner.png" alt="Syncore — offline-first password vault with QR-based 2FA" width="100%" />
+
 # Syncore
 
 **Secure Password Vault with QR-Based Two-Factor Authentication**
@@ -7,9 +9,10 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)](https://python.org)
 [![PyQt6](https://img.shields.io/badge/Desktop-PyQt6-41CD52?style=flat&logo=qt&logoColor=white)](https://pypi.org/project/PyQt6/)
 [![Flutter](https://img.shields.io/badge/Mobile-Flutter-02569B?style=flat&logo=flutter&logoColor=white)](https://flutter.dev)
-[![AES-256-GCM](https://img.shields.io/badge/Encryption-AES--256--GCM-DC3545?style=flat&logo=shield&logoColor=white)]()
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-0078D4?style=flat)]()
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)]()
+![AES-256-GCM](https://img.shields.io/badge/Encryption-AES--256--GCM-DC3545?style=flat)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-0078D4?style=flat)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/phevyy/Syncore?style=flat&color=8A2BE2)](https://github.com/phevyy/Syncore/releases/latest)
 
 ---
 
@@ -125,7 +128,7 @@ Syncore is a secure, offline-first password vault with QR-based two-factor authe
 ### Desktop
 - Windows 10 / 11
 - Python 3.10+
-- Dependencies: `pip install -r desktop/requirements.txt`
+- Dependencies: `pip install -r Syncore/desktop/requirements.txt`
 
 ### Mobile
 - Android 5.0+ (API 21+)
@@ -137,17 +140,17 @@ Syncore is a secure, offline-first password vault with QR-based two-factor authe
 
 ### Desktop (from source)
 ```bash
-git clone https://github.com/yourusername/syncore.git
-cd syncore/desktop
+git clone https://github.com/phevyy/Syncore.git
+cd Syncore/Syncore/desktop
 pip install -r requirements.txt
 python main.py
 ```
 
 ### Desktop (installer)
-Run `SyncoreSetup.exe` — installs to Program Files, creates Start Menu shortcut. No Python required.
+Download `SyncoreSetup.exe` from the [latest release](https://github.com/phevyy/Syncore/releases/latest) and run it — installs to Program Files, creates Start Menu shortcut. No Python required.
 
 ### Mobile (APK)
-Transfer `Syncore.apk` to the Android device and install.  
+Download `Syncore.apk` from the [latest release](https://github.com/phevyy/Syncore/releases/latest), transfer it to the Android device and install.  
 *(Enable "Install from unknown sources" in device settings if needed)*
 
 ---
@@ -155,38 +158,42 @@ Transfer `Syncore.apk` to the Android device and install.
 ## Project Structure
 
 ```
-syncore/
-├── desktop/
-│   ├── main.py                 # App entry point, splash, auth flow
-│   ├── network_server.py       # TCP server, challenge-response, CRUD handlers
-│   ├── vault_storage.py        # AES-256-GCM SQLite vault, sync logic
-│   ├── crypto_manager.py       # Argon2, AES-GCM, HMAC primitives
-│   ├── session_manager.py      # Persistent login session
-│   ├── requirements.txt
-│   ├── assets/
-│   │   ├── icon/logo.ico
-│   │   └── splash/splash.png
-│   └── ui/
-│       ├── styles.py           # Dark theme, color palette
-│       ├── manager_window.py   # Main vault UI, cards, categories
-│       ├── tfa_waiting_window.py
-│       └── login_window.py
-│
-├── mobile_flutter/
-│   ├── lib/
-│   │   ├── main.dart
-│   │   ├── screens/
-│   │   │   ├── vault_screen.dart   # Main screen, sync, filters
-│   │   │   └── auth_screen.dart    # QR scan, connect, auth
-│   │   └── services/
-│   │       ├── vault_service.dart  # TCP session, mutex, protocol
-│   │       └── storage_service.dart
-│   └── assets/
-│       ├── icon/logo.png
-│       └── splash/
-│
-├── Syncore.apk
-└── README.md
+Syncore/                          # repository root
+├── README.md
+├── LICENSE
+├── docs/banner.png
+└── Syncore/
+    ├── assets/screenshots/       # README screenshots
+    ├── desktop/                  # Windows app (Python / PyQt6)
+    │   ├── main.py               # App entry point, splash, auth flow
+    │   ├── network_server.py     # TCP server, challenge-response, CRUD handlers
+    │   ├── vault_storage.py      # AES-256-GCM SQLite vault, sync logic
+    │   ├── crypto_manager.py     # Argon2, AES-GCM, HMAC primitives
+    │   ├── session_manager.py    # Persistent login session
+    │   ├── run_tests.py · test_manager.py · quick_test.py
+    │   ├── syncore.iss           # Inno Setup installer script
+    │   ├── requirements.txt
+    │   ├── assets/               # icon/logo.ico, splash/splash.png
+    │   └── ui/
+    │       ├── styles.py         # Dark theme, color palette
+    │       ├── manager_window.py # Main vault UI, cards, categories
+    │       ├── login_window.py
+    │       └── tfa_waiting_window.py
+    └── mobile_flutter/           # Android app (Flutter)
+        ├── pubspec.yaml
+        └── lib/
+            ├── main.dart · app_theme.dart
+            ├── screens/
+            │   ├── vault_screen.dart     # Main screen, sync, filters
+            │   ├── auth_screen.dart      # Connect & authenticate
+            │   ├── qr_scan_screen.dart   # QR scanner
+            │   ├── login_screen.dart
+            │   └── manual_screen.dart    # Manual connection
+            └── services/
+                ├── vault_service.dart        # TCP session, mutex, protocol
+                ├── auth_service.dart
+                ├── local_vault_service.dart  # Offline SQLite cache
+                └── storage_service.dart
 ```
 
 ---
@@ -321,7 +328,7 @@ Syncore, QR tabanlı iki faktörlü kimlik doğrulama sistemine sahip, güvenli 
 ### Masaüstü
 - Windows 10 / 11
 - Python 3.10+
-- Bağımlılıklar: `pip install -r desktop/requirements.txt`
+- Bağımlılıklar: `pip install -r Syncore/desktop/requirements.txt`
 
 ### Mobil
 - Android 5.0+ (API 21+)
@@ -333,17 +340,17 @@ Syncore, QR tabanlı iki faktörlü kimlik doğrulama sistemine sahip, güvenli 
 
 ### Masaüstü (kaynak koddan)
 ```bash
-git clone https://github.com/yourusername/syncore.git
-cd syncore/desktop
+git clone https://github.com/phevyy/Syncore.git
+cd Syncore/Syncore/desktop
 pip install -r requirements.txt
 python main.py
 ```
 
 ### Masaüstü (kurulum dosyası)
-`SyncoreSetup.exe`'yi çalıştırın — Program Files'a kurar, Başlat Menüsüne kısayol ekler. Python gerekmez.
+`SyncoreSetup.exe` dosyasını [son sürüm](https://github.com/phevyy/Syncore/releases/latest) sayfasından indirip çalıştırın — Program Files'a kurar, Başlat Menüsüne kısayol ekler. Python gerekmez.
 
 ### Mobil (APK)
-`Syncore.apk`'yı Android cihaza aktarın ve yükleyin.  
+`Syncore.apk` dosyasını [son sürüm](https://github.com/phevyy/Syncore/releases/latest) sayfasından indirip Android cihaza aktarın ve yükleyin.  
 *(Gerekirse cihaz ayarlarından "Bilinmeyen kaynaklardan yükleme"ye izin verin)*
 
 ---
@@ -351,38 +358,42 @@ python main.py
 ## Proje Yapısı
 
 ```
-syncore/
-├── desktop/
-│   ├── main.py                 # Uygulama giriş noktası, açılış ekranı, auth akışı
-│   ├── network_server.py       # TCP sunucu, challenge-response, CRUD işleyicileri
-│   ├── vault_storage.py        # AES-256-GCM SQLite kasası, sync mantığı
-│   ├── crypto_manager.py       # Argon2, AES-GCM, HMAC ilkelleri
-│   ├── session_manager.py      # Kalıcı oturum yönetimi
-│   ├── requirements.txt
-│   ├── assets/
-│   │   ├── icon/logo.ico
-│   │   └── splash/splash.png
-│   └── ui/
-│       ├── styles.py           # Koyu tema, renk paleti
-│       ├── manager_window.py   # Ana kasa arayüzü, kartlar, kategoriler
-│       ├── tfa_waiting_window.py
-│       └── login_window.py
-│
-├── mobile_flutter/
-│   ├── lib/
-│   │   ├── main.dart
-│   │   ├── screens/
-│   │   │   ├── vault_screen.dart   # Ana ekran, senkronizasyon, filtreler
-│   │   │   └── auth_screen.dart    # QR tarama, bağlantı, kimlik doğrulama
-│   │   └── services/
-│   │       ├── vault_service.dart  # TCP oturumu, mutex, protokol
-│   │       └── storage_service.dart
-│   └── assets/
-│       ├── icon/logo.png
-│       └── splash/
-│
-├── Syncore.apk
-└── README.md
+Syncore/                          # depo kökü
+├── README.md
+├── LICENSE
+├── docs/banner.png
+└── Syncore/
+    ├── assets/screenshots/       # README ekran görüntüleri
+    ├── desktop/                  # Windows uygulaması (Python / PyQt6)
+    │   ├── main.py               # Giriş noktası, açılış ekranı, auth akışı
+    │   ├── network_server.py     # TCP sunucu, challenge-response, CRUD işleyicileri
+    │   ├── vault_storage.py      # AES-256-GCM SQLite kasası, sync mantığı
+    │   ├── crypto_manager.py     # Argon2, AES-GCM, HMAC ilkelleri
+    │   ├── session_manager.py    # Kalıcı oturum yönetimi
+    │   ├── run_tests.py · test_manager.py · quick_test.py
+    │   ├── syncore.iss           # Inno Setup kurulum betiği
+    │   ├── requirements.txt
+    │   ├── assets/               # icon/logo.ico, splash/splash.png
+    │   └── ui/
+    │       ├── styles.py         # Koyu tema, renk paleti
+    │       ├── manager_window.py # Ana kasa arayüzü, kartlar, kategoriler
+    │       ├── login_window.py
+    │       └── tfa_waiting_window.py
+    └── mobile_flutter/           # Android uygulaması (Flutter)
+        ├── pubspec.yaml
+        └── lib/
+            ├── main.dart · app_theme.dart
+            ├── screens/
+            │   ├── vault_screen.dart     # Ana ekran, senkronizasyon, filtreler
+            │   ├── auth_screen.dart      # Bağlantı ve kimlik doğrulama
+            │   ├── qr_scan_screen.dart   # QR tarayıcı
+            │   ├── login_screen.dart
+            │   └── manual_screen.dart    # Elle bağlantı
+            └── services/
+                ├── vault_service.dart        # TCP oturumu, mutex, protokol
+                ├── auth_service.dart
+                ├── local_vault_service.dart  # Çevrimdışı SQLite önbelleği
+                └── storage_service.dart
 ```
 
 ---
